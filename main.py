@@ -2,7 +2,7 @@ from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain_ollama import ChatOllama
-
+import os 
 load_dotenv()
 
 
@@ -31,7 +31,10 @@ Musk's political activities, views, and statements have made him a polarizing fi
     )
 
     # llm = ChatOllama(temperature=0, model="gemma3:270m")
-    llm = ChatOpenAI(model="gpt-6.2-sol")
+    llm = ChatOpenAI(model="openai/gpt-oss-20b",
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1",
+    temperature=0,)
     chain = summary_prompt_template | llm
 
     response = chain.invoke(input={"information": information})
