@@ -8,7 +8,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langsmith import traceable
 
 MAX_ITERATIONS = 10
-MODEL = "qwen3:1.7b"
+MODEL = "qwen3:8b"
 
 
 # --- Tools (LangChain @tool decorator) ---
@@ -62,6 +62,8 @@ def run_agent(question: str):
                 "Always use the apply_discount tool.\n"
                 "4. If the user does not specify a discount tier, "
                 "ask them which tier to use — do NOT assume one."
+                "5.and we have general category of products like laptop, headphones, keyboard, etc. "
+                "all laptops have same price same with headphone and keyboard"
             )
         ),
         HumanMessage(content=question),
